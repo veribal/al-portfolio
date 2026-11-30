@@ -1,6 +1,7 @@
 ---
+import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
-import profileImage from '../assets/photos/profile.png';
+import profileImage from '../assets/photos/profile.webp';
 import SkillsGrid from '../components/SkillsGrid.astro';
 
 // We define your menu items and their target IDs here
@@ -113,9 +114,11 @@ const menuItems = [
 
         <div class="w-full lg:w-96 flex-shrink-0 order-1 lg:order-2">
           <div class="aspect-[3/4] bg-zinc-900 overflow-hidden relative group">
-            <img 
-              src={profileImage.src} 
-              alt="Alberry Jed Rivera" 
+            <Image
+              src={profileImage}
+              alt="Alberry Jed Rivera"
+              widths={[400, 800]}
+              sizes="(min-width: 1024px) 384px, 100vw"
               class="w-full h-full object-cover grayscale opacity-80 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-700" 
             />
           </div>
@@ -265,7 +268,7 @@ const menuItems = [
            </p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-1px bg-white/5 border border-white/5">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-px bg-white/5 border border-white/5">
           
           <div class="mobile-trigger group bg-[#0a0a0a] p-12 lg:p-16 flex flex-col items-center text-center transition-colors duration-500 hover:bg-white/[0.02]">
             <div class="h-24 flex items-center justify-center mb-10 grayscale opacity-60 transition-all duration-700 group-hover:grayscale-0 group-hover:opacity-100">
@@ -419,15 +422,18 @@ const menuItems = [
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
             <div class="relative group">
-              <input type="text" name="name" required placeholder="Name" class="w-full bg-transparent border-b border-white/10 py-4 outline-none focus:border-[#ff4d4d] transition-colors placeholder:text-zinc-700" />
+              <label for="contact-name" class="sr-only">Name</label>
+              <input id="contact-name" autocomplete="name" type="text" name="name" required placeholder="Name" class="w-full bg-transparent border-b border-white/10 py-4 outline-none focus:border-[#ff4d4d] transition-colors placeholder:text-zinc-700" />
             </div>
             <div class="relative group">
-              <input type="email" name="email" required placeholder="Email Address" class="w-full bg-transparent border-b border-white/10 py-4 outline-none focus:border-[#ff4d4d] transition-colors placeholder:text-zinc-700" />
+              <label for="contact-email" class="sr-only">Email address</label>
+              <input id="contact-email" autocomplete="email" type="email" name="email" required placeholder="Email Address" class="w-full bg-transparent border-b border-white/10 py-4 outline-none focus:border-[#ff4d4d] transition-colors placeholder:text-zinc-700" />
             </div>
           </div>
 
           <div class="relative group">
-            <select name="interest" class="w-full bg-transparent border-b border-white/10 py-4 outline-none focus:border-[#ff4d4d] transition-colors text-zinc-500">
+            <label for="contact-interest" class="sr-only">What are you interested in?</label>
+            <select id="contact-interest" name="interest" class="w-full bg-transparent border-b border-white/10 py-4 outline-none focus:border-[#ff4d4d] transition-colors text-zinc-500">
                 <option value="" disabled selected>I'm interested in...</option>
                 <option value="marketing">Performance Marketing</option>
                 <option value="web-dev">Web Development</option>
@@ -437,7 +443,8 @@ const menuItems = [
           </div>
 
           <div class="relative group">
-            <textarea name="message" rows="4" required placeholder="Your Message" class="w-full bg-transparent border-b border-white/10 py-4 outline-none focus:border-[#ff4d4d] transition-colors placeholder:text-zinc-700 resize-none"></textarea>
+            <label for="contact-message" class="sr-only">Your message</label>
+            <textarea id="contact-message" name="message" rows="4" required placeholder="Your Message" class="w-full bg-transparent border-b border-white/10 py-4 outline-none focus:border-[#ff4d4d] transition-colors placeholder:text-zinc-700 resize-none"></textarea>
           </div>
 
           <button type="submit" class="group/btn self-start flex items-center gap-6 text-sm uppercase tracking-[0.4em] font-bold mt-4">
